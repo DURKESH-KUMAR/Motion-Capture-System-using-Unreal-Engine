@@ -1,68 +1,45 @@
-# 🎥 Motion Capture System using Unreal Engine
+# Motion Capture System (Unreal Engine)
 
-**Captures real-time motion data and retargets it to the Unreal Engine mannequin.**
+> Captures body and face motion from video and retargets it to an Unreal Engine character in real time.
 
-A prototype system built in **Unreal Engine** that enables **real-time motion capture** integration and animation retargeting to a character skeleton. This project demonstrates capturing motion data from input sources and applying it to animate Unreal characters in live or recorded environments.
+This is the full version of the webcam motion-capture project and includes the MediaPipe4U and GStreamer plugin files.
 
----
+## How it works
 
-## 🚀 Features
+Webcam or video → GStreamer → MediaPipe4U pose and face tracking → Live Link / Control Rig → character
 
-- 🕺 Real-time motion capture integration  
-- 🎯 Retargeting to Unreal Engine mannequin  
-- 🧩 Modular Unreal project structure (Blueprints & C++)  
-- 📦 Plugins, Source, and Content included  
-- 💡 Foundation for mocap workflows in games, animation, and VR/AR
+## Files
 
----
+- `mediapipeline4u.uproject` - Unreal project
+- `Content/level/` - project levels, including `openworld` and `csv_animation`
+- `Source/mediapipeline4u/` - C++ module
+- `Config/` - project settings
+- `Plugins/MediaPipe4U/` - core MediaPipe integration
+- `Plugins/MediaPipe4UMotion/` - motion solving
+- `Plugins/MediaPipe4ULiveLink/` - Live Link facial data
+- `Plugins/MediaPipe4UBVH/` - BVH motion files
+- `Plugins/MediaPipe4UNvAR/` - NVIDIA AR support
+- `Plugins/GStreamer/`, `Plugins/MediaPipe4UGStreamer/` - video input
 
-## 🔧 Prerequisites
+## Getting started
 
-- Unreal Engine (matching the project version)
-- Supported motion capture device or input source
-- Required Unreal plugins (e.g., Live Link if applicable)
-
----
-
-## 📁 Project Structure
-
-```
-├── Config/
-├── Content/
-├── Plugins/
-├── Source/
-├── mediapipeline4u.uproject
+```bash
+git clone --depth 1 https://github.com/DURKESH-KUMAR/Motion-Capture-System-using-Unreal-Engine.git
+cd Motion-Capture-System-using-Unreal-Engine
 ```
 
----
+The repository is large (about 1.9 GB), so `--depth 1` skips the older history.
 
-## ▶️ How to Run
+1. Install Unreal Engine **5.5** and Visual Studio 2022 with the **Game development with C++** workload.
+2. Right-click `mediapipeline4u.uproject` and choose **Generate Visual Studio project files**.
+3. Open `mediapipeline4u.uproject`, let Unreal build the `mediapipeline4u` module when asked, then press **Play**.
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/DURKESH-KUMAR/Motion-Capture-System-using-Unreal-Engine.git
-   ```
-2. Open Unreal Engine and load `mediapipeline4u.uproject`
-3. Configure your motion capture input
-4. Press **Play** to view live animation
+Install the GStreamer runtime for video input. MediaPipe4U is a third-party plugin with its own licence terms.
 
----
+## Related project
 
-## 💡 Use Cases
+[Motion-Capture-System-Unreal-Engine](https://github.com/DURKESH-KUMAR/Motion-Capture-System-Unreal-Engine) - the same project without plugins
 
-- Game development motion capture testing
-- Real-time character animation
-- VR / AR avatar motion replication
-- Animation and simulation research
+## Author
 
----
-
-## 🤝 Contribution
-
-Contributions are welcome! Feel free to open issues or submit pull requests to improve features, performance, or hardware compatibility.
-
----
-
-## 📜 License
-
-No license specified yet. Consider adding one (MIT, Apache 2.0, etc.) for open usage.
+**Durkesh Kumar S** - [GitHub](https://github.com/DURKESH-KUMAR) | [LinkedIn](https://www.linkedin.com/in/durkeshkumar)
